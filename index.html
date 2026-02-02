@@ -1,0 +1,491 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=5">
+<meta name="theme-color" content="#0b1d2c">
+<meta name="description" content="عقارات الجوف — منصة عقارية متكاملة | بيع وإيجار العقارات في سكاكا ودومة الجندل والقريات وطبرجل">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<title>عقارات الجوف</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Readex+Pro:wght@200;300;400;500;600;700&family=Amiri:wght@400;700&display=swap" rel="stylesheet">
+<style>
+:root {
+  --bg: #faf7f2;
+  --surface: #ffffff;
+  --surface2: #f4f0e8;
+  --navy: #0b1d2c;
+  --navy2: #132e44;
+  --navy3: #1b4060;
+  --gold: #b8860b;
+  --gold2: #d4a020;
+  --gold3: #e8bf4a;
+  --gold-fade: rgba(184,134,11,.07);
+  --green: #0c7c4a;
+  --green2: #0fa968;
+  --green-fade: rgba(12,124,74,.07);
+  --red: #c02424;
+  --txt: #1c2634;
+  --txt2: #5e6b7a;
+  --txt3: #94a0b0;
+  --border: #e8e2d8;
+  --r: 16px;
+  --r2: 22px;
+  --sh: 0 1px 3px rgba(11,29,44,.04), 0 6px 24px rgba(11,29,44,.04);
+  --sh2: 0 4px 16px rgba(11,29,44,.06), 0 16px 48px rgba(11,29,44,.06);
+}
+* { margin:0; padding:0; box-sizing:border-box; }
+html { font-size: 15px; scroll-behavior: smooth; }
+body { font-family: 'Readex Pro', sans-serif; background: var(--bg); color: var(--txt); overflow-x: hidden; line-height: 1.65; -webkit-font-smoothing: antialiased; }
+a { text-decoration: none; color: inherit; }
+button { font-family: inherit; cursor: pointer; border: none; background: none; outline: none; }
+input, select, textarea { font-family: inherit; border: none; outline: none; }
+img { display: block; max-width: 100%; }
+::-webkit-scrollbar { width: 5px; }
+::-webkit-scrollbar-thumb { background: var(--gold); border-radius: 5px; }
+::selection { background: var(--gold); color: #fff; }
+
+/* ▬▬▬ NAV ▬▬▬ */
+.nav { position: fixed; top: 0; left: 0; right: 0; z-index: 900; transition: .35s ease; padding: 14px 0; }
+.nav.pinned { background: rgba(11,29,44,.97); backdrop-filter: blur(20px) saturate(1.4); padding: 8px 0; box-shadow: 0 2px 32px rgba(0,0,0,.18); }
+.nav-in { max-width: 1340px; margin: 0 auto; padding: 0 32px; display: flex; align-items: center; gap: 20px; }
+.brand { display: flex; align-items: center; gap: 11px; margin-left: auto; }
+.brand-mark { width: 40px; height: 40px; background: linear-gradient(135deg, var(--gold), var(--gold3)); border-radius: 12px; display: grid; place-items: center; font-size: 1.15rem; box-shadow: 0 4px 14px rgba(184,134,11,.28); flex-shrink: 0; }
+.brand-txt { font-weight: 700; font-size: 1.22rem; color: #fff; line-height: 1.15; }
+.brand-txt span { display: block; font-size: .6rem; font-weight: 300; color: rgba(255,255,255,.45); letter-spacing: .08em; margin-top: 1px; }
+.nav-links { display: flex; align-items: center; gap: 2px; flex: 1; justify-content: center; }
+.nav-links a { color: rgba(255,255,255,.7); padding: 8px 16px; border-radius: 10px; font-size: .88rem; font-weight: 500; transition: .2s; }
+.nav-links a:hover { color: #fff; background: rgba(255,255,255,.07); }
+.pill { font-weight: 600 !important; color: #fff !important; padding: 8px 20px !important; border-radius: 10px !important; }
+.pill-sale { background: var(--gold) !important; }
+.pill-sale:hover { background: var(--gold2) !important; }
+.pill-rent { background: var(--green) !important; }
+.pill-rent:hover { background: var(--green2) !important; }
+.nav-auth { display: flex; align-items: center; gap: 8px; }
+.nav-login { color: rgba(255,255,255,.8); padding: 8px 20px; border-radius: 10px; font-weight: 500; font-size: .88rem; border: 1px solid rgba(255,255,255,.15); transition: .2s; }
+.nav-login:hover { background: rgba(255,255,255,.08); border-color: rgba(255,255,255,.3); }
+.av { width: 34px; height: 34px; border-radius: 50%; background: var(--gold); color: #fff; display: grid; place-items: center; font-weight: 700; font-size: .82rem; }
+.mob-menu { display: none; color: #fff; font-size: 1.3rem; padding: 6px; }
+
+/* ▬▬▬ HERO ▬▬▬ */
+.hero {
+  min-height: 100vh;
+  background: var(--navy);
+  display: flex; align-items: center;
+  position: relative; overflow: hidden;
+}
+.hero-bg {
+  position: absolute; inset: 0;
+  background:
+    radial-gradient(ellipse 70% 55% at 15% 85%, rgba(184,134,11,.05) 0%, transparent 55%),
+    radial-gradient(ellipse 55% 45% at 85% 15%, rgba(12,124,74,.03) 0%, transparent 55%);
+}
+.hero-geo {
+  position: absolute; inset: 0; opacity: .025;
+  background-image: url("data:image/svg+xml,%3Csvg width='120' height='120' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d='M60 10l43.3 25v50L60 110 16.7 85V35z' fill='none' stroke='%23fff' stroke-width='.5'/%3E%3C/svg%3E");
+  background-size: 120px;
+}
+.hero-in { max-width: 1340px; margin: 0 auto; padding: 160px 32px 120px; width: 100%; position: relative; z-index: 2; }
+.hero-label { display: inline-flex; align-items: center; gap: 8px; background: var(--gold-fade); border: 1px solid rgba(184,134,11,.18); color: var(--gold3); padding: 7px 18px; border-radius: 50px; font-size: .78rem; font-weight: 500; margin-bottom: 26px; animation: up .5s both; }
+.hero-label i { width: 7px; height: 7px; border-radius: 50%; background: var(--green2); animation: blink 2s infinite; }
+@keyframes blink { 0%,100%{opacity:1}50%{opacity:.3} }
+.hero h1 { font-family: 'Amiri', serif; font-size: clamp(2.4rem, 5.2vw, 4rem); font-weight: 700; color: #fff; margin-bottom: 18px; line-height: 1.25; animation: up .5s .08s both; }
+.hero h1 em { font-style: normal; color: var(--gold3); position: relative; }
+.hero h1 em::after { content: ''; position: absolute; bottom: 2px; right: 0; left: 0; height: 3px; background: var(--gold); border-radius: 2px; opacity: .5; }
+.hero-p { color: rgba(255,255,255,.48); font-size: 1.1rem; max-width: 520px; margin-bottom: 44px; line-height: 1.85; animation: up .5s .16s both; }
+@keyframes up { from{opacity:0;transform:translateY(22px)}to{opacity:1;transform:none} }
+.hero-nums { display: flex; gap: 44px; margin-bottom: 48px; animation: up .5s .24s both; }
+.hero-nums .hn { text-align: center; }
+.hero-nums .hn b { display: block; font-family: 'Amiri', serif; font-size: 2.2rem; color: var(--gold3); }
+.hero-nums .hn small { color: rgba(255,255,255,.38); font-size: .76rem; }
+.hero-cta { display: flex; gap: 14px; flex-wrap: wrap; animation: up .5s .32s both; }
+.cta { padding: 17px 38px; border-radius: 15px; font-weight: 600; font-size: 1.02rem; display: inline-flex; align-items: center; gap: 10px; transition: .25s; position: relative; overflow: hidden; }
+.cta::before { content: ''; position: absolute; inset: 0; background: linear-gradient(rgba(255,255,255,.12), transparent); opacity: 0; transition: .25s; }
+.cta:hover::before { opacity: 1; }
+.cta:hover { transform: translateY(-2px); }
+.cta-sale { background: linear-gradient(135deg, var(--gold), var(--gold2)); color: #fff; box-shadow: 0 8px 28px rgba(184,134,11,.3); }
+.cta-rent { background: linear-gradient(135deg, var(--green), var(--green2)); color: #fff; box-shadow: 0 8px 28px rgba(12,124,74,.25); }
+
+/* ▬▬▬ SEARCH ▬▬▬ */
+.srch-wrap { max-width: 1340px; margin: -40px auto 0; padding: 0 32px; position: relative; z-index: 10; }
+.srch { background: var(--surface); border-radius: var(--r2); padding: 10px; display: flex; gap: 8px; box-shadow: var(--sh2); border: 1px solid var(--border); }
+.srch .sf { flex: 1; min-width: 0; }
+.srch input, .srch select { width: 100%; padding: 14px 18px; border-radius: 14px; font-size: .92rem; background: var(--surface2); transition: .2s; color: var(--txt); }
+.srch input:focus, .srch select:focus { background: var(--bg); box-shadow: inset 0 0 0 2px var(--gold); }
+.srch input::placeholder { color: var(--txt3); }
+.srch-btn { background: var(--navy); color: #fff; padding: 14px 30px; border-radius: 14px; font-weight: 600; transition: .2s; white-space: nowrap; }
+.srch-btn:hover { background: var(--navy2); }
+
+/* ▬▬▬ SECTION ▬▬▬ */
+.sec { max-width: 1340px; margin: 0 auto; padding: 84px 32px; }
+.sec-top { display: flex; align-items: flex-end; justify-content: space-between; margin-bottom: 40px; flex-wrap: wrap; gap: 14px; }
+.sec-t { display: flex; align-items: center; gap: 14px; }
+.sec-t .ic { width: 50px; height: 50px; border-radius: 15px; display: grid; place-items: center; font-size: 1.25rem; flex-shrink: 0; }
+.sec-t h2 { font-size: 1.55rem; font-weight: 700; }
+.sec-t h2 small { display: block; font-weight: 400; font-size: .8rem; color: var(--txt2); margin-top: 2px; }
+.more { color: var(--gold); font-weight: 600; font-size: .88rem; display: flex; align-items: center; gap: 5px; transition: .2s; padding: 6px 14px; border-radius: 8px; }
+.more:hover { background: var(--gold-fade); gap: 9px; }
+
+/* ▬▬▬ CITIES ▬▬▬ */
+.cg { display: grid; grid-template-columns: repeat(auto-fill, minmax(175px, 1fr)); gap: 14px; }
+.cc { background: var(--surface); border-radius: var(--r); padding: 26px 16px; text-align: center; cursor: pointer; transition: .3s; border: 1.5px solid transparent; box-shadow: var(--sh); position: relative; }
+.cc:hover { transform: translateY(-5px); border-color: var(--gold); box-shadow: 0 10px 36px rgba(184,134,11,.1); }
+.cc-e { font-size: 2rem; margin-bottom: 8px; }
+.cc h3 { font-size: .95rem; font-weight: 600; margin-bottom: 3px; }
+.cc p { color: var(--txt3); font-size: .78rem; }
+
+/* ▬▬▬ PROPERTY CARD ▬▬▬ */
+.pg { display: grid; grid-template-columns: repeat(auto-fill, minmax(310px, 1fr)); gap: 22px; }
+.pc { background: var(--surface); border-radius: var(--r); overflow: hidden; transition: .3s; box-shadow: var(--sh); cursor: pointer; }
+.pc:hover { transform: translateY(-5px); box-shadow: var(--sh2); }
+.pc-img { height: 224px; background-size: cover; background-position: center; position: relative; }
+.pc-img::after { content: ''; position: absolute; bottom: 0; left: 0; right: 0; height: 90px; background: linear-gradient(transparent, rgba(0,0,0,.45)); }
+.pc .tgs { position: absolute; top: 13px; right: 13px; display: flex; gap: 5px; z-index: 2; }
+.tg { padding: 5px 13px; border-radius: 8px; font-size: .7rem; font-weight: 700; color: #fff; letter-spacing: .01em; }
+.tg-s { background: rgba(184,134,11,.9); }
+.tg-r { background: rgba(12,124,74,.9); }
+.tg-f { background: rgba(37,99,235,.85); }
+.pc-b { padding: 18px 20px; }
+.pc-t { font-weight: 600; font-size: .98rem; margin-bottom: 7px; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; line-height: 1.5; }
+.pc-l { color: var(--txt2); font-size: .82rem; margin-bottom: 12px; }
+.pc-sp { display: flex; gap: 14px; color: var(--txt3); font-size: .8rem; margin-bottom: 14px; }
+.pc-sp span { display: flex; align-items: center; gap: 3px; }
+.pc-f { display: flex; align-items: center; justify-content: space-between; padding-top: 14px; border-top: 1px solid var(--border); }
+.pc-pr { font-weight: 700; font-size: 1.15rem; color: var(--navy); }
+.pc-pr small { font-weight: 400; font-size: .7rem; color: var(--txt3); display: block; margin-top: 1px; }
+.pc-ow { font-size: .76rem; color: var(--txt3); }
+
+/* ▬▬▬ FILTERS ▬▬▬ */
+.flt { display: flex; gap: 7px; margin-bottom: 24px; flex-wrap: wrap; }
+.fb { padding: 8px 20px; border-radius: 50px; font-size: .82rem; font-weight: 600; background: var(--surface); color: var(--txt2); border: 1.5px solid var(--border); transition: .2s; }
+.fb.on { background: var(--navy); color: #fff; border-color: var(--navy); }
+.fb:hover:not(.on) { border-color: var(--gold); color: var(--gold); }
+
+/* ▬▬▬ OVERLAY ▬▬▬ */
+.ov { position: fixed; inset: 0; background: rgba(11,29,44,.55); z-index: 1100; display: none; align-items: center; justify-content: center; padding: 16px; backdrop-filter: blur(5px); }
+.ov.on { display: flex; }
+.ml { background: var(--surface); border-radius: 22px; width: 100%; max-height: 90vh; overflow-y: auto; position: relative; animation: mUp .3s; }
+@keyframes mUp { from{opacity:0;transform:translateY(24px) scale(.98)}to{opacity:1;transform:none} }
+.mx { position: sticky; top: 0; z-index: 5; display: flex; padding: 14px 18px; }
+.mx button { width: 38px; height: 38px; border-radius: 50%; background: rgba(0,0,0,.06); display: grid; place-items: center; font-size: 1.1rem; transition: .2s; }
+.mx button:hover { background: rgba(0,0,0,.12); }
+
+/* Property modal */
+.pm { max-width: 700px; }
+.pm-img { width: 100%; height: 300px; object-fit: cover; }
+.pm-body { padding: 0 30px 30px; }
+.pm-tgs { display: flex; gap: 7px; margin-bottom: 12px; flex-wrap: wrap; }
+.pm-tgs .tg { font-size: .78rem; padding: 6px 15px; }
+.pm-body h2 { font-size: 1.45rem; font-weight: 700; margin-bottom: 6px; }
+.pm-price { font-family: 'Amiri', serif; font-size: 1.7rem; font-weight: 700; color: var(--gold); margin-bottom: 18px; }
+.pm-price small { font-family: 'Readex Pro'; font-size: .82rem; font-weight: 400; color: var(--txt3); }
+.dg { display: grid; grid-template-columns: repeat(auto-fit, minmax(100px, 1fr)); gap: 12px; padding: 20px; background: var(--surface2); border-radius: 16px; margin-bottom: 18px; }
+.dg .di { text-align: center; }
+.dg .di b { display: block; font-size: 1.25rem; color: var(--navy); }
+.dg .di small { font-size: .72rem; color: var(--txt3); }
+.pm-desc { color: var(--txt2); line-height: 1.9; margin-bottom: 18px; }
+.ow { display: flex; align-items: center; gap: 14px; padding: 18px; background: var(--surface2); border-radius: 16px; }
+.ow .ow-av { width: 48px; height: 48px; border-radius: 50%; background: var(--navy); color: #fff; display: grid; place-items: center; font-weight: 700; font-size: 1.05rem; flex-shrink: 0; }
+.ow .ow-i h4 { font-weight: 600; }
+.ow .ow-i p { color: var(--txt3); font-size: .82rem; }
+.ow .ow-call { margin-right: auto; padding: 10px 22px; background: var(--green); color: #fff; border-radius: 11px; font-weight: 600; font-size: .85rem; transition: .2s; }
+.ow .ow-call:hover { background: var(--green2); }
+.ch { margin-top: 18px; }
+.ch h4 { font-weight: 600; margin-bottom: 10px; font-size: .92rem; }
+.ch-msgs { max-height: 180px; overflow-y: auto; background: var(--surface2); border-radius: 14px; padding: 14px; }
+.ch-m { margin-bottom: 8px; }
+.ch-m .n { font-weight: 700; font-size: .75rem; margin-bottom: 2px; }
+.ch-m .n.o { color: var(--gold); }
+.ch-m .n.u { color: var(--navy3); }
+.ch-m .t { background: var(--surface); padding: 8px 14px; border-radius: 11px; font-size: .86rem; display: inline-block; }
+.ch-in { display: flex; gap: 8px; margin-top: 10px; }
+.ch-in input { flex: 1; padding: 11px 16px; background: var(--surface2); border-radius: 11px; font-size: .9rem; }
+.ch-in input:focus { box-shadow: inset 0 0 0 2px var(--gold); }
+.ch-in button { background: var(--navy); color: #fff; padding: 11px 22px; border-radius: 11px; font-weight: 600; font-size: .85rem; transition: .2s; }
+
+/* Auth modal */
+.am { max-width: 440px; }
+.am .ml { overflow: visible; }
+.am-body { padding: 38px 34px; }
+.am-h { text-align: center; margin-bottom: 26px; }
+.am-h .logo-a { font-size: 2.2rem; margin-bottom: 6px; }
+.am-h h2 { font-size: 1.3rem; font-weight: 700; }
+.am-h p { color: var(--txt3); font-size: .85rem; margin-top: 3px; }
+.tabs { display: flex; gap: 4px; background: var(--surface2); border-radius: 13px; padding: 4px; margin-bottom: 26px; }
+.tabs button { flex: 1; padding: 11px; border-radius: 10px; font-weight: 600; font-size: .9rem; color: var(--txt2); transition: .2s; }
+.tabs button.on { background: var(--navy); color: #fff; box-shadow: 0 3px 12px rgba(11,29,44,.12); }
+.fg { margin-bottom: 16px; }
+.fg label { display: block; font-weight: 600; margin-bottom: 5px; font-size: .85rem; }
+.fg input, .fg select { width: 100%; padding: 13px 16px; background: var(--surface2); border-radius: 13px; font-size: .94rem; transition: .2s; color: var(--txt); }
+.fg input:focus, .fg select:focus { box-shadow: inset 0 0 0 2px var(--gold); background: var(--bg); }
+.fg input::placeholder { color: var(--txt3); }
+.sbtn { width: 100%; padding: 15px; border-radius: 14px; font-weight: 700; font-size: 1rem; color: #fff; background: linear-gradient(135deg, var(--navy), var(--navy2)); transition: .2s; box-shadow: 0 4px 14px rgba(11,29,44,.15); }
+.sbtn:hover { box-shadow: 0 8px 24px rgba(11,29,44,.2); transform: translateY(-1px); }
+.vb { text-align: center; }
+.vb .cr { display: flex; gap: 9px; justify-content: center; margin: 24px 0; }
+.vb .cr input { width: 48px; height: 54px; text-align: center; font-family: 'Amiri'; font-size: 1.5rem; font-weight: 700; background: var(--surface2); border-radius: 13px; transition: .2s; color: var(--txt); }
+.vb .cr input:focus { box-shadow: inset 0 0 0 2px var(--gold); }
+.vb .cv { background: var(--gold-fade); border: 1px solid rgba(184,134,11,.18); padding: 14px; border-radius: 14px; color: var(--gold); font-family: 'Amiri'; font-weight: 700; font-size: 1.5rem; letter-spacing: .4em; margin: 16px 0; }
+
+/* Add prop modal */
+.adm { max-width: 560px; }
+.fg-r { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+.fg-r3 { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 10px; }
+
+/* ▬▬▬ TOAST ▬▬▬ */
+.toasts { position: fixed; top: 76px; left: 50%; transform: translateX(-50%); z-index: 9999; display: flex; flex-direction: column; gap: 7px; pointer-events: none; }
+.toast { padding: 13px 26px; border-radius: 13px; color: #fff; font-weight: 600; font-size: .88rem; animation: tUp .3s; box-shadow: 0 6px 28px rgba(0,0,0,.18); min-width: 240px; text-align: center; pointer-events: auto; }
+.t-ok { background: var(--green); }
+.t-err { background: var(--red); }
+.t-warn { background: #c87c08; }
+@keyframes tUp { from{opacity:0;transform:translateY(-14px)}to{opacity:1;transform:none} }
+
+/* ▬▬▬ EMPTY ▬▬▬ */
+.empty { text-align: center; padding: 60px 20px; color: var(--txt3); }
+.empty .ei { font-size: 3.5rem; margin-bottom: 12px; opacity: .3; }
+.empty h3 { font-weight: 600; margin-bottom: 4px; color: var(--txt); }
+
+/* ▬▬▬ FOOTER ▬▬▬ */
+.foot { background: var(--navy); color: #fff; padding: 64px 32px 0; position: relative; }
+.foot::before { content: ''; position: absolute; top: 0; left: 0; right: 0; height: 3px; background: linear-gradient(90deg, var(--gold), var(--green), var(--gold)); }
+.foot-in { max-width: 1340px; margin: 0 auto; display: grid; grid-template-columns: 2fr 1fr 1fr 1fr; gap: 40px; }
+.foot-col h3 { font-weight: 600; margin-bottom: 14px; color: var(--gold2); font-size: .9rem; }
+.foot-col a, .foot-col p { color: rgba(255,255,255,.4); font-size: .86rem; display: block; margin-bottom: 9px; transition: .15s; }
+.foot-col a:hover { color: var(--gold2); }
+.foot-bot { max-width: 1340px; margin: 40px auto 0; padding: 20px 0; border-top: 1px solid rgba(255,255,255,.06); text-align: center; color: rgba(255,255,255,.25); font-size: .76rem; }
+
+/* ▬▬▬ BOTTOM NAV ▬▬▬ */
+.bn { display: none; position: fixed; bottom: 0; left: 0; right: 0; background: var(--surface); box-shadow: 0 -2px 20px rgba(0,0,0,.07); z-index: 899; padding: 5px 0 calc(5px + env(safe-area-inset-bottom)); }
+.bn-in { display: flex; justify-content: space-around; }
+.bn a { display: flex; flex-direction: column; align-items: center; gap: 1px; font-size: .6rem; color: var(--txt3); font-weight: 600; padding: 5px 8px; border-radius: 10px; transition: .15s; }
+.bn a.on { color: var(--gold); }
+.bn a .bni { font-size: 1.2rem; }
+
+/* ▬▬▬ RESPONSIVE ▬▬▬ */
+@media (max-width: 860px) {
+  .mob-menu { display: block; }
+  .nav-links, .nav-auth { display: none; }
+  .nav-links.open { display: flex; position: fixed; top: 0; right: 0; width: 260px; height: 100vh; background: var(--navy); flex-direction: column; padding: 76px 20px 20px; z-index: 1001; box-shadow: -6px 0 36px rgba(0,0,0,.4); animation: sR .25s; }
+  .nav-auth.open { display: flex; position: fixed; top: 16px; left: 20px; z-index: 1002; }
+  @keyframes sR { from{transform:translateX(100%)}to{transform:none} }
+  .nav-links.open a { width: 100%; justify-content: center; padding: 13px; font-size: .95rem; }
+  .hero h1 { font-size: 2rem; }
+  .hero-nums { gap: 20px; }
+  .hero-cta { flex-direction: column; }
+  .cta { justify-content: center; }
+  .srch { flex-direction: column; } .srch .sf { width: 100%; }
+  .pg { grid-template-columns: 1fr; }
+  .sec { padding: 52px 18px; }
+  .foot-in { grid-template-columns: 1fr 1fr; }
+  .foot-bot { flex-direction: column; }
+  .bn { display: block; } body { padding-bottom: 72px; }
+  .ml { border-radius: 18px 18px 0 0; margin-top: auto; max-height: 92vh; }
+  .pm-img { height: 200px; }
+}
+@media (max-width: 480px) { .cg { grid-template-columns: repeat(2, 1fr); } .hero-nums { flex-wrap: wrap; } }
+</style>
+</head>
+<body>
+
+<div class="toasts" id="toasts"></div>
+
+<!-- NAV -->
+<nav class="nav" id="nav">
+  <div class="nav-in">
+    <a href="#" class="brand" onclick="goHome()">
+      <div class="brand-mark">🏠</div>
+      <div class="brand-txt">عقارات الجوف<span>JOUF AQAR</span></div>
+    </a>
+    <div class="nav-links" id="nLinks">
+      <a href="#" onclick="goHome();cM()">الرئيسية</a>
+      <a href="#" class="pill pill-sale" onclick="showList('sale');cM()">💰 للبيع</a>
+      <a href="#" class="pill pill-rent" onclick="showList('rent');cM()">🔑 للإيجار</a>
+      <a href="#ci" onclick="cM()">المدن</a>
+      <a href="#" onclick="openAdd();cM()">➕ أضف عقار</a>
+    </div>
+    <div class="nav-auth" id="nAuth"><div id="authSlot"></div></div>
+    <button class="mob-menu" onclick="tM()">☰</button>
+  </div>
+</nav>
+
+<!-- HERO -->
+<section class="hero" id="heroS">
+  <div class="hero-bg"></div>
+  <div class="hero-geo"></div>
+  <div class="hero-in">
+    <div class="hero-label"><i></i> المنصة العقارية الأولى في منطقة الجوف 🇸🇦</div>
+    <h1>اعثر على عقارك<br><em>المثالي</em> في الجوف</h1>
+    <p class="hero-p">اكتشف أفضل الفلل والشقق والأراضي للبيع والإيجار في سكاكا ودومة الجندل والقريات وطبرجل.</p>
+    <div class="hero-nums">
+      <div class="hn"><b id="hN">0</b><small>عقار</small></div>
+      <div class="hn"><b>6</b><small>مدن</small></div>
+      <div class="hn"><b id="hV">0</b><small>مشاهدة</small></div>
+    </div>
+    <div class="hero-cta">
+      <a href="#" class="cta cta-sale" onclick="showList('sale')">💰 عقارات للبيع</a>
+      <a href="#" class="cta cta-rent" onclick="showList('rent')">🔑 عقارات للإيجار</a>
+    </div>
+  </div>
+</section>
+
+<!-- SEARCH -->
+<div class="srch-wrap">
+  <div class="srch">
+    <div class="sf"><input id="sQ" placeholder="🔍 ابحث عن فيلا، شقة، أرض..."></div>
+    <div class="sf"><select id="sC"><option value="">كل المدن</option></select></div>
+    <div class="sf"><select id="sT"><option value="">كل الأنواع</option></select></div>
+    <button class="srch-btn" onclick="doSearch()">بحث</button>
+  </div>
+</div>
+
+<!-- CITIES -->
+<section class="sec" id="ci">
+  <div class="sec-top">
+    <div class="sec-t"><div class="ic" style="background:var(--gold-fade);color:var(--gold)">🏙️</div><h2>مدن الجوف<small>اختر مدينتك</small></h2></div>
+  </div>
+  <div class="cg" id="ciG"></div>
+</section>
+
+<!-- SALE -->
+<section class="sec" id="saleS">
+  <div class="sec-top">
+    <div class="sec-t"><div class="ic" style="background:var(--gold-fade);color:var(--gold)">💰</div><h2>عقارات للبيع<small>أحدث عروض البيع</small></h2></div>
+    <a href="#" class="more" onclick="showList('sale')">عرض الكل ←</a>
+  </div>
+  <div class="pg" id="saleG"></div>
+</section>
+
+<!-- RENT -->
+<section class="sec" id="rentS">
+  <div class="sec-top">
+    <div class="sec-t"><div class="ic" style="background:var(--green-fade);color:var(--green)">🔑</div><h2>عقارات للإيجار<small>شقق ومحلات ومزارع</small></h2></div>
+    <a href="#" class="more" onclick="showList('rent')">عرض الكل ←</a>
+  </div>
+  <div class="pg" id="rentG"></div>
+</section>
+
+<!-- ALL / FILTERED -->
+<section class="sec" id="allS" style="display:none">
+  <div class="sec-top"><div class="sec-t"><div class="ic" style="background:var(--surface2)">📋</div><h2 id="allT">النتائج</h2></div><a href="#" class="more" onclick="goHome()">← الرئيسية</a></div>
+  <div class="flt" id="tF"></div>
+  <div class="pg" id="allG"></div>
+  <div class="empty" id="allE" style="display:none"><div class="ei">🏠</div><h3>لا توجد نتائج</h3><p>جرب تعديل البحث</p></div>
+</section>
+
+<!-- FOOTER -->
+<footer class="foot">
+  <div class="foot-in">
+    <div class="foot-col"><div style="display:flex;align-items:center;gap:9px;margin-bottom:10px"><div class="brand-mark" style="width:32px;height:32px;font-size:.9rem">🏠</div><b style="font-size:1rem">عقارات الجوف</b></div><p>المنصة العقارية الموثوقة في منطقة الجوف. خدمة آمنة ومحمية بأعلى المعايير.</p></div>
+    <div class="foot-col"><h3>تصفح</h3><a href="#" onclick="showList('sale')">عقارات للبيع</a><a href="#" onclick="showList('rent')">عقارات للإيجار</a><a href="#ci">المدن</a><a href="#" onclick="openAdd()">أضف عقارك</a></div>
+    <div class="foot-col"><h3>المدن</h3><a href="#" onclick="fCity('sakaka')">سكاكا</a><a href="#" onclick="fCity('dumat')">دومة الجندل</a><a href="#" onclick="fCity('qurayat')">القريات</a><a href="#" onclick="fCity('tabarjal')">طبرجل</a></div>
+    <div class="foot-col"><h3>تواصل</h3><p>📧 info@jouf-aqar.com</p><p>📱 0500000001</p><p>📍 سكاكا، الجوف 🇸🇦</p></div>
+  </div>
+  <div class="foot-bot">© 2026 عقارات الجوف — جميع الحقوق محفوظة | صنع بـ ❤️ في الجوف</div>
+</footer>
+
+<!-- BOTTOM NAV -->
+<div class="bn"><div class="bn-in">
+  <a href="#" class="on" onclick="goHome()"><span class="bni">🏠</span>الرئيسية</a>
+  <a href="#" onclick="showList('sale')"><span class="bni">💰</span>للبيع</a>
+  <a href="#" onclick="showList('rent')"><span class="bni">🔑</span>للإيجار</a>
+  <a href="#" onclick="openAdd()"><span class="bni">➕</span>أضف</a>
+  <a href="#" id="bnA" onclick="openAuth()"><span class="bni">👤</span>حسابي</a>
+</div></div>
+
+<!-- MODALS -->
+<div class="ov pm" id="pOv"><div class="ml"><div class="mx"><button onclick="X('pOv')">✕</button></div><div id="pC"></div></div></div>
+<div class="ov am" id="aOv"><div class="ml"><div class="mx"><button onclick="X('aOv')">✕</button></div><div class="am-body" id="aC"></div></div></div>
+<div class="ov adm" id="dOv"><div class="ml"><div class="mx"><button onclick="X('dOv')">✕</button></div><div class="am-body" id="dC"></div></div></div>
+
+<script>
+const API='http://localhost:5000/api';
+const C={sakaka:'سكاكا',dumat:'دومة الجندل',qurayat:'القريات',tabarjal:'طبرجل',swair:'صوير','abu-ajram':'أبو عجرم'};
+const T={villa:'فيلا',apartment:'شقة',land:'أرض',commercial:'تجاري',farm:'مزرعة',building:'عمارة'};
+const E={sakaka:'🏙️',dumat:'🏛️',qurayat:'⛰️',tabarjal:'🌴',swair:'🏘️','abu-ajram':'🌾'};
+let U=null,P=[];
+
+async function $(p,o={}){const h={'Content-Type':'application/json'};if(U?.token)h.Authorization='Bearer '+U.token;try{return await(await fetch(API+p,{...o,headers:{...h,...o.headers}})).json()}catch{return{success:!1,message:'خطأ في الاتصال'}}}
+function toast(m,t='ok'){const e=document.createElement('div');e.className='toast t-'+t;e.textContent=m;document.getElementById('toasts').appendChild(e);setTimeout(()=>e.remove(),3200)}
+
+// Nav
+window.addEventListener('scroll',()=>document.getElementById('nav').classList.toggle('pinned',scrollY>50));
+function tM(){document.getElementById('nLinks').classList.toggle('open');document.getElementById('nAuth').classList.toggle('open')}
+function cM(){document.getElementById('nLinks').classList.remove('open');document.getElementById('nAuth').classList.remove('open')}
+
+// Overlay
+function O(id){document.getElementById(id).classList.add('on');document.body.style.overflow='hidden'}
+function X(id){document.getElementById(id).classList.remove('on');document.body.style.overflow=''}
+document.querySelectorAll('.ov').forEach(el=>el.addEventListener('click',e=>{if(e.target===el)X(el.id)}));
+
+// Auth
+function loadU(){try{const u=JSON.parse(localStorage.getItem('ju'));if(u?.token)U=u}catch{}rA()}
+function saveU(d){U={...d.user,token:d.tokens?.accessToken||d.token};localStorage.setItem('ju',JSON.stringify(U));rA()}
+function logout(){U=null;localStorage.removeItem('ju');rA();toast('تم تسجيل الخروج')}
+function rA(){
+  const s=document.getElementById('authSlot'),b=document.getElementById('bnA');
+  if(U){s.innerHTML=`<div style="display:flex;align-items:center;gap:7px"><span class="av">${U.name?.[0]||'?'}</span><span style="color:#fff;font-size:.82rem">${U.name?.split(' ')[0]}</span><button onclick="logout()" style="color:rgba(255,255,255,.35);font-size:.7rem;padding:3px 6px">خروج</button></div>`;if(b)b.innerHTML=`<span class="bni">👤</span>${U.name?.split(' ')[0]}`}
+  else{s.innerHTML=`<button class="nav-login" onclick="openAuth()">تسجيل الدخول</button>`;if(b){b.innerHTML='<span class="bni">👤</span>حسابي';b.onclick=()=>openAuth()}}
+}
+function openAuth(t='login'){
+  document.getElementById('aC').innerHTML=`<div class="am-h"><div class="logo-a">🏠</div><h2>عقارات الجوف</h2><p>أهلاً بك</p></div><div class="tabs"><button id="tL" class="${t==='login'?'on':''}" onclick="sT('login')">دخول</button><button id="tR" class="${t==='register'?'on':''}" onclick="sT('register')">حساب جديد</button></div><div id="aF"></div>`;
+  sT(t);O('aOv');
+}
+function sT(t){document.getElementById('tL').className=t==='login'?'on':'';document.getElementById('tR').className=t==='register'?'on':'';const f=document.getElementById('aF');
+  if(t==='login')f.innerHTML=`<div class="fg"><label>رقم الجوال</label><input type="tel" id="lP" placeholder="05XXXXXXXX" maxlength="10" dir="ltr"></div><div class="fg"><label>كلمة المرور</label><input type="password" id="lW" placeholder="••••••"></div><button class="sbtn" onclick="doLog()">تسجيل الدخول</button>`;
+  else f.innerHTML=`<div class="fg"><label>الاسم</label><input id="rN" placeholder="محمد أحمد"></div><div class="fg"><label>رقم الجوال</label><input type="tel" id="rP" placeholder="05XXXXXXXX" maxlength="10" dir="ltr"></div><div class="fg"><label>كلمة المرور</label><input type="password" id="rW" placeholder="6 أحرف على الأقل"></div><div class="fg"><label>المدينة</label><select id="rC">${Object.entries(C).map(([k,v])=>`<option value="${k}">${v}</option>`).join('')}</select></div><button class="sbtn" onclick="doReg()">إنشاء الحساب</button>`;
+}
+async function doLog(){const p=document.getElementById('lP').value.trim(),w=document.getElementById('lW').value;if(!p||!w)return toast('أدخل البيانات','err');const r=await $('/auth/login',{method:'POST',body:JSON.stringify({phone:p,password:w})});if(r.success){saveU(r);X('aOv');toast('أهلاً '+r.user.name+' 👋');if(!r.user.isVerified)showV()}else toast(r.message,'err')}
+async function doReg(){const n=document.getElementById('rN').value.trim(),p=document.getElementById('rP').value.trim(),w=document.getElementById('rW').value,c=document.getElementById('rC').value;if(!n||!p||!w)return toast('جميع الحقول مطلوبة','err');if(!/^05\d{8}$/.test(p))return toast('رقم غير صحيح','err');if(w.length<6)return toast('6 أحرف على الأقل','err');const r=await $('/auth/register',{method:'POST',body:JSON.stringify({name:n,phone:p,password:w,city:c})});if(r.success){saveU(r);toast('تم إنشاء الحساب ✅');showV(r.verificationCode)}else toast(r.message,'err')}
+function showV(code){document.getElementById('aC').innerHTML=`<div class="vb"><div style="font-size:2.4rem;margin-bottom:10px">📱</div><h2 style="font-size:1.25rem;margin-bottom:4px">تفعيل الحساب</h2><p style="color:var(--txt3);font-size:.88rem">أدخل رمز التحقق</p>${code?`<div class="cv">${code}</div>`:''}<div class="cr"><input maxlength="1" id="v1" oninput="nx(2)"><input maxlength="1" id="v2" oninput="nx(3)"><input maxlength="1" id="v3" oninput="nx(4)"><input maxlength="1" id="v4" oninput="nx(5)"><input maxlength="1" id="v5" oninput="nx(6)"><input maxlength="1" id="v6" oninput="doV()"></div><button class="sbtn" onclick="doV()">تفعيل</button><button onclick="reV()" style="color:var(--gold);font-weight:600;margin-top:12px;font-size:.88rem">إعادة إرسال</button></div>`;O('aOv')}
+function nx(n){if(n<=6)document.getElementById('v'+n)?.focus()}
+async function doV(){const c=[1,2,3,4,5,6].map(i=>document.getElementById('v'+i).value).join('');if(c.length<6)return;const r=await $('/auth/verify',{method:'POST',body:JSON.stringify({code:c})});if(r.success){if(U)U.isVerified=true;localStorage.setItem('ju',JSON.stringify(U));X('aOv');toast('تم التفعيل ✅')}else toast(r.message,'err')}
+async function reV(){const r=await $('/auth/resend-code',{method:'POST'});if(r.success)toast('رمز جديد'+(r.verificationCode?' : '+r.verificationCode:''));else toast(r.message,'err')}
+
+// Selects init
+function initS(){Object.entries(C).forEach(([k,v])=>{const o=document.createElement('option');o.value=k;o.textContent=v;document.getElementById('sC').appendChild(o)});Object.entries(T).forEach(([k,v])=>{const o=document.createElement('option');o.value=k;o.textContent=v;document.getElementById('sT').appendChild(o)})}
+
+// Price
+function fp(p,l){if(p>=1e6)return(p/1e6).toFixed(p%1e6?1:0)+' مليون'+(l==='rent'?' /سنوي':' ريال');return p.toLocaleString()+(l==='rent'?' ريال/شهري':' ريال')}
+
+// Card
+function card(p){return`<div class="pc" onclick="openP('${p._id}')"><div class="pc-img" style="background-image:url('${p.images?.[0]||''}')"><div class="tgs"><span class="tg ${p.listing==='sale'?'tg-s':'tg-r'}">${p.listing==='sale'?'💰 للبيع':'🔑 للإيجار'}</span>${p.featured?'<span class="tg tg-f">⭐ مميز</span>':''}</div></div><div class="pc-b"><div class="pc-t">${p.title}</div><div class="pc-l">📍 ${C[p.city]||p.city} · ${T[p.type]||p.type}</div><div class="pc-sp">${p.area?`<span>📐 ${p.area.toLocaleString()} م²</span>`:''}${p.rooms?`<span>🛏️ ${p.rooms}</span>`:''}${p.bathrooms?`<span>🚿 ${p.bathrooms}</span>`:''}<span>👁️ ${p.views}</span></div><div class="pc-f"><div class="pc-pr">${fp(p.price,p.listing)}${p.listing==='rent'?`<small>${p.price>5000?'سنوي':'شهري'}</small>`:''}</div><div class="pc-ow">${p.ownerName||''}</div></div></div></div>`}
+
+// Load
+async function loadP(){const r=await $('/properties?limit=100');if(r.success){P=r.properties;document.getElementById('saleG').innerHTML=P.filter(x=>x.listing==='sale').slice(0,6).map(card).join('');document.getElementById('rentG').innerHTML=P.filter(x=>x.listing==='rent').slice(0,6).map(card).join('')}}
+async function loadSt(){const r=await $('/properties/stats/summary');if(r.success){document.getElementById('hN').textContent=r.stats.total;document.getElementById('hV').textContent=r.stats.views>999?(r.stats.views/1000).toFixed(1)+'K':r.stats.views;rCi(r.stats.byCities||{})}}
+function rCi(cn){document.getElementById('ciG').innerHTML=Object.entries(C).map(([k,v])=>`<div class="cc" onclick="fCity('${k}')"><div class="cc-e">${E[k]}</div><h3>${v}</h3><p>${cn[k]||0} عقار</p></div>`).join('')}
+
+// Navigation
+function fCity(c){showF(P.filter(x=>x.city===c),'📍 '+C[c])}
+function showList(l){showF(P.filter(x=>x.listing===l),l==='sale'?'💰 عقارات للبيع':'🔑 عقارات للإيجار')}
+function showF(list,title){
+  ['heroS','.srch-wrap','ci','saleS','rentS'].forEach(s=>{const el=s.startsWith('.')?document.querySelector(s):document.getElementById(s);if(el)el.style.display='none'});
+  document.getElementById('allS').style.display='';
+  document.getElementById('allT').innerHTML=title+`<small>${list.length} عقار</small>`;
+  const types=[...new Set(list.map(x=>x.type))];
+  document.getElementById('tF').innerHTML=`<button class="fb on" onclick="fTp(null)">الكل (${list.length})</button>`+types.map(t=>`<button class="fb" onclick="fTp('${t}')">${T[t]} (${list.filter(x=>x.type===t).length})</button>`).join('');
+  window._fl=list;rG(list);window.scrollTo({top:0,behavior:'smooth'})}
+function fTp(t){document.querySelectorAll('#tF .fb').forEach(b=>b.classList.remove('on'));event.target.classList.add('on');rG(t?window._fl.filter(x=>x.type===t):window._fl)}
+function rG(l){document.getElementById('allG').innerHTML=l.length?l.map(card).join(''):'';document.getElementById('allE').style.display=l.length?'none':''}
+function doSearch(){const q=document.getElementById('sQ').value.trim().toLowerCase(),c=document.getElementById('sC').value,t=document.getElementById('sT').value;let l=[...P];if(q)l=l.filter(x=>x.title.toLowerCase().includes(q)||x.description.toLowerCase().includes(q));if(c)l=l.filter(x=>x.city===c);if(t)l=l.filter(x=>x.type===t);showF(l,'🔍 نتائج البحث')}
+function goHome(){['heroS','.srch-wrap','ci','saleS','rentS'].forEach(s=>{const el=s.startsWith('.')?document.querySelector(s):document.getElementById(s);if(el)el.style.display=''});document.getElementById('allS').style.display='none';window.scrollTo({top:0,behavior:'smooth'})}
+
+// Property detail
+async function openP(id){const r=await $('/properties/'+id);if(!r.success)return toast('خطأ','err');const p=r.property;
+  document.getElementById('pC').innerHTML=`<img class="pm-img" src="${p.images?.[0]||''}" onerror="this.src='https://images.unsplash.com/photo-1560518883-ce09059eeffa?w=600'"><div class="pm-body"><div class="pm-tgs"><span class="tg ${p.listing==='sale'?'tg-s':'tg-r'}">${p.listing==='sale'?'💰 للبيع':'🔑 للإيجار'}</span><span class="tg" style="background:var(--surface2);color:var(--txt)">${T[p.type]}</span><span class="tg" style="background:var(--surface2);color:var(--txt)">📍 ${C[p.city]}</span>${p.featured?'<span class="tg tg-f">⭐</span>':''}</div><h2>${p.title}</h2><div class="pm-price">${fp(p.price,p.listing)} <small>${p.listing==='rent'?(p.price>5000?'سنوي':'شهري'):''}</small></div><div class="dg">${p.area?`<div class="di"><b>${p.area.toLocaleString()}</b><small>م²</small></div>`:''}${p.rooms?`<div class="di"><b>${p.rooms}</b><small>غرف</small></div>`:''}${p.bathrooms?`<div class="di"><b>${p.bathrooms}</b><small>حمامات</small></div>`:''}<div class="di"><b>${p.views}</b><small>مشاهدة</small></div></div>${p.description?`<p class="pm-desc">${p.description}</p>`:''}<div class="ow"><div class="ow-av">${p.ownerName?.[0]||'?'}</div><div class="ow-i"><h4>${p.ownerName}</h4><p>${p.ownerPhone||''}</p></div><a href="tel:${p.ownerPhone}" class="ow-call">📞 اتصال</a></div><div class="ch"><h4>💬 المحادثة</h4><div class="ch-msgs" id="cMs"></div>${U?`<div class="ch-in"><input id="cI" placeholder="اكتب رسالة..."><button onclick="sM('${p._id}')">إرسال</button></div>`:`<p style="text-align:center;color:var(--txt3);margin-top:12px;font-size:.86rem"><a href="#" onclick="X('pOv');openAuth()" style="color:var(--gold);font-weight:600">سجّل دخولك</a> لإرسال رسالة</p>`}</div></div>`;
+  lMs(p._id);O('pOv')}
+async function lMs(id){const r=await $('/chats/'+id);const el=document.getElementById('cMs');if(r.success&&r.messages?.length){el.innerHTML=r.messages.map(m=>`<div class="ch-m"><div class="n ${m.isOwner?'o':'u'}">${m.userName}${m.isOwner?' ♛':''}</div><div class="t">${m.text}</div></div>`).join('');el.scrollTop=el.scrollHeight}else el.innerHTML='<p style="text-align:center;color:var(--txt3);padding:20px;font-size:.86rem">لا توجد رسائل</p>'}
+async function sM(id){const i=document.getElementById('cI');if(!i.value.trim())return;const r=await $('/chats/'+id,{method:'POST',body:JSON.stringify({text:i.value.trim()})});if(r.success){i.value='';lMs(id);toast('تم الإرسال')}else toast(r.message,'err')}
+
+// Add property
+function openAdd(){if(!U)return openAuth();if(!U.isVerified)return showV();
+  document.getElementById('dC').innerHTML=`<h2 style="font-size:1.2rem;margin-bottom:22px">➕ إضافة عقار جديد</h2><div class="fg"><label>عنوان العقار</label><input id="aT" placeholder="فيلا فاخرة في حي الروابي"></div><div class="fg-r"><div class="fg"><label>المدينة</label><select id="aC">${Object.entries(C).map(([k,v])=>`<option value="${k}">${v}</option>`).join('')}</select></div><div class="fg"><label>النوع</label><select id="aTp">${Object.entries(T).map(([k,v])=>`<option value="${k}">${v}</option>`).join('')}</select></div></div><div class="fg-r"><div class="fg"><label>نوع العرض</label><select id="aL"><option value="sale">💰 للبيع</option><option value="rent">🔑 للإيجار</option></select></div><div class="fg"><label>السعر (ريال)</label><input type="number" id="aPr" placeholder="0"></div></div><div class="fg-r3"><div class="fg"><label>المساحة م²</label><input type="number" id="aAr" placeholder="0"></div><div class="fg"><label>الغرف</label><input type="number" id="aRm" placeholder="0"></div><div class="fg"><label>الحمامات</label><input type="number" id="aBt" placeholder="0"></div></div><div class="fg"><label>الوصف</label><textarea id="aDs" rows="3" style="width:100%;padding:13px;background:var(--surface2);border-radius:13px;resize:vertical" placeholder="وصف تفصيلي..."></textarea></div><button class="sbtn" onclick="subP()">إضافة العقار</button>`;
+  O('dOv')}
+async function subP(){const d={title:document.getElementById('aT').value.trim(),city:document.getElementById('aC').value,type:document.getElementById('aTp').value,listing:document.getElementById('aL').value,price:+document.getElementById('aPr').value,area:+document.getElementById('aAr').value,rooms:+document.getElementById('aRm').value,bathrooms:+document.getElementById('aBt').value,description:document.getElementById('aDs').value.trim()};if(!d.title||!d.price)return toast('العنوان والسعر مطلوبة','err');const r=await $('/properties',{method:'POST',body:JSON.stringify(d)});if(r.success){X('dOv');toast(r.message);loadP()}else toast(r.message,'err')}
+
+// Init
+initS();loadU();loadP();loadSt();
+document.getElementById('sQ').addEventListener('keydown',e=>{if(e.key==='Enter')doSearch()});
+</script>
+</body>
+</html>
